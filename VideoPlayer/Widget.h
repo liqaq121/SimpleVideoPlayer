@@ -25,4 +25,5 @@ private:
     QMutex mutex;
     QWaitCondition cond;
     QTimer timer;
+    qreal fps;
 };

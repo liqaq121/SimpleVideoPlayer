@@ -10,6 +10,7 @@ Widget::Widget(QWidget *parent)
     : QWidget(parent)
     , ui(new Ui::Widget())
     , decodeThread(nullptr)
+    , fps(30)
 {
     ui->setupUi(this);
 
@@ -33,8 +34,12 @@ Widget::Widget(QWidget *parent)
         queue.clear();
         mutex.unlock();
         decodeThread = new DecodeThread(item->text(), queue, mutex, cond);
+        connect(decodeThread, &DecodeThread::sendFPS, this, [=](qreal fps) {
+            this->fps = fps;
+            timer.start(1000 / fps);
+            }, Qt::QueuedConnection);
         decodeThread->start();
-        timer.start(1000 / 30);
+        
         });
 
     connect(&timer, &QTimer::timeout, this, [=]() {
@@ -57,7 +62,7 @@ Widget::Widget(QWidget *parent)
         mutex.lock();
         cond.wakeOne();
         mutex.unlock();
-        timer.start(1000 / 30);
+        timer.start(1000 / fps);
         });
 }
 

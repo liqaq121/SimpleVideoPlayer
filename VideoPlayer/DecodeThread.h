@@ -21,6 +21,8 @@ public:
 
     bool isRunning;
     bool isPausing;
+signals:
+    void sendFPS(qreal fps);
 private:
     void enqueue(QImage&& img);
 private:

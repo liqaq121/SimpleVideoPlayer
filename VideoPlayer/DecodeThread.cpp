@@ -64,6 +64,9 @@ void DecodeThread::run()
     }
 
     AVStream* videoStream = fmtCtx->streams[videoStreamIndex];
+    emit sendFPS(av_q2d(videoStream->avg_frame_rate));
+    qDebug() << av_q2d(videoStream->avg_frame_rate);
+
     const AVCodec* codec = avcodec_find_decoder(videoStream->codecpar->codec_id);
     codecCtx = avcodec_alloc_context3(codec);
     avcodec_parameters_to_context(codecCtx, videoStream->codecpar);
